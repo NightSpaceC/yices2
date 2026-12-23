@@ -1198,7 +1198,13 @@ fi
 if test "x$host" = x ; then
   AC_MSG_NOTICE([Moving make.include to configs/make.include.$build])
   mv make.include "configs/make.include.$build"
+
+  AC_MSG_NOTICE([Recording build triplet in configs/triplet: $build])
+  printf '%s\n' "$build" > configs/triplet
 else
   AC_MSG_NOTICE([Moving make.include to configs/make.include.$host])
   mv make.include "configs/make.include.$host"
+
+  AC_MSG_NOTICE([Recording build triplet in configs/triplet: $host])
+  printf '%s\n' "$host" > configs/triplet
 fi

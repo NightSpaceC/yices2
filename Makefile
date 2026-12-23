@@ -51,7 +51,12 @@ YICES_VERSION = $(MAJOR).$(MINOR).$(PATCH_LEVEL)
 #
 # Find platform (also default configuration)
 #
+ifneq (,$(wildcard configs/triplet))
+ARCH=$(shell cat configs/triplet)
+else
 ARCH=$(shell ./config.sub `./config.guess`)
+endif
+
 POSIXOS=$(shell ./autoconf/os)
 PLATFORM=$(shell uname -p)
 
