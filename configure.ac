@@ -522,7 +522,16 @@ else
       aux_libs=""
    fi
 fi
-search_libs="$aux_libs $base_libs /usr/local/lib /usr/lib /lib"
+#
+# If $MINGW_PREFIX is defined, $MINGW_PREFIX/lib should be searched
+# with priority
+#
+if test "x$MINGW_PREFIX" != x; then
+   mingw_libs="$MINGW_PREFIX/lib"
+else
+   mingw_libs=""
+fi
+search_libs="$aux_libs $base_libs $mingw_libs /usr/local/lib /usr/lib /lib"
 #
 # Add other libraries from $LDFLAGS
 #
