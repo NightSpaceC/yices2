@@ -100,6 +100,18 @@ __YICES_DLLSPEC__ extern const char *yices_build_arch;
 __YICES_DLLSPEC__ extern const char *yices_build_mode;
 __YICES_DLLSPEC__ extern const char *yices_build_date;
 
+/*
+ * Function-valued accessors for the same strings. Importing the data
+ * symbols themselves across a DLL boundary requires the mingw
+ * runtime's pseudo-relocations, which fail under high-entropy ASLR,
+ * so clients that cannot cope with that (e.g., mingw executables
+ * linked by lld) should use these instead.
+ */
+__YICES_DLLSPEC__ extern const char *yices_get_version(void);
+__YICES_DLLSPEC__ extern const char *yices_get_build_arch(void);
+__YICES_DLLSPEC__ extern const char *yices_get_build_mode(void);
+__YICES_DLLSPEC__ extern const char *yices_get_build_date(void);
+
 
 /*
  * Check whether the library was compiled with MCSAT support (i.e.,

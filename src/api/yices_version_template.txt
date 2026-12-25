@@ -40,3 +40,8 @@ EXPORTED const char * const yices_build_mode = "YICES_BUILD_MODE";
 #endif
 
 EXPORTED const char * const yices_rev = "REVISION";
+
+EXPORTED const char *yices_get_version(void) { return yices_version; }
+EXPORTED const char *yices_get_build_date(void) { return yices_build_date; }
+EXPORTED const char *yices_get_build_arch(void) { return yices_build_arch; }
+EXPORTED const char *yices_get_build_mode(void) { return yices_build_mode; }
